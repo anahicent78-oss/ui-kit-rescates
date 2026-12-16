@@ -1,0 +1,328 @@
+/* =========================================================
+   UI KIT - Sistema de Rescates y Adopciones Animales
+   Autora: Jennifer Anahí Vera Centeno
+   Solo CSS3 puro (sin frameworks)
+   ========================================================= */
+
+/* ---------- 1. CONFIGURACIÓN DEL DESIGN SYSTEM ---------- */
+:root {
+  /* Paleta corporativa */
+  --color-primario: #c2185b;      /* rosa fuerte */
+  --color-primario-oscuro: #880e4f;
+  --color-secundario: #5e35b1;    /* morado */
+  --color-secundario-oscuro: #4527a0;
+  --color-exito: #2e7d32;
+  --color-error: #c62828;
+  --color-advertencia: #ef6c00;
+
+  /* Neutros */
+  --color-texto: #2d2a32;
+  --color-texto-suave: #6b6575;
+  --color-fondo: #fdf4f8;
+  --color-superficie: #ffffff;
+  --color-borde: #d9cfd6;
+
+  /* Tipografía */
+  --fuente-base: "Segoe UI", Roboto, Arial, sans-serif;
+  --tamano-base: 1rem;
+
+  /* Espaciados, bordes y sombras */
+  --espacio-xs: 0.25rem;
+  --espacio-sm: 0.5rem;
+  --espacio-md: 1rem;
+  --espacio-lg: 1.5rem;
+  --radio: 10px;
+  --radio-pildora: 999px;
+  --sombra: 0 4px 14px rgba(136, 14, 79, 0.12);
+  --sombra-fuerte: 0 10px 24px rgba(136, 14, 79, 0.2);
+  --anillo-foco: 0 0 0 3px rgba(194, 24, 91, 0.35);
+  --transicion: 0.2s ease;
+}
+
+/* Regla general del modelo de cajas */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-base);
+  font-size: var(--tamano-base);
+  line-height: 1.5;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  margin: 0 0 var(--espacio-md);
+}
+
+/* ---------- 2. ESTRUCTURA DE LA PÁGINA DE DEMOSTRACIÓN ---------- */
+.encabezado {
+  background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+  color: #fff;
+  padding: var(--espacio-lg);
+  text-align: center;
+}
+
+.encabezado p {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--espacio-lg) var(--espacio-md);
+}
+
+.seccion {
+  background: var(--color-superficie);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: var(--espacio-lg);
+  margin-bottom: var(--espacio-lg);
+}
+
+.seccion > h2 {
+  color: var(--color-primario-oscuro);
+  border-bottom: 2px solid var(--color-borde);
+  padding-bottom: var(--espacio-sm);
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-md);
+  align-items: center;
+}
+
+.pie {
+  text-align: center;
+  color: var(--color-texto-suave);
+  padding: var(--espacio-lg);
+  font-size: 0.9rem;
+}
+
+/* ---------- 3. COMPONENTE: BOTONES ---------- */
+/* Clase base que comparten todos los botones */
+.btn {
+  display: inline-block;
+  padding: var(--espacio-sm) var(--espacio-lg);
+  font: inherit;
+  font-weight: 600;
+  border: 2px solid transparent;
+  border-radius: var(--radio);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--transicion), transform var(--transicion), box-shadow var(--transicion);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--anillo-foco);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Variantes */
+.btn-primario {
+  background-color: var(--color-primario);
+  color: #fff;
+}
+.btn-primario:hover {
+  background-color: var(--color-primario-oscuro);
+}
+
+.btn-secundario {
+  background-color: transparent;
+  color: var(--color-secundario);
+  border-color: var(--color-secundario);
+}
+.btn-secundario:hover {
+  background-color: var(--color-secundario);
+  color: #fff;
+}
+
+.btn-peligro {
+  background-color: var(--color-error);
+  color: #fff;
+}
+.btn-peligro:hover {
+  background-color: #8e0000;
+}
+
+/* ---------- 4. COMPONENTE: FORMULARIOS ---------- */
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--espacio-md);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+}
+
+.campo label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Inputs y selects comparten los mismos estilos */
+.input,
+.select {
+  width: 100%;
+  padding: var(--espacio-sm) var(--espacio-md);
+  font: inherit;
+  color: var(--color-texto);
+  background-color: var(--color-superficie);
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radio);
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+.input::placeholder {
+  color: var(--color-texto-suave);
+}
+
+.input:hover,
+.select:hover {
+  border-color: var(--color-secundario);
+}
+
+.input:focus,
+.select:focus {
+  outline: none;
+  border-color: var(--color-primario);
+  box-shadow: var(--anillo-foco);
+}
+
+/* Campo con error */
+.input.es-invalido {
+  border-color: var(--color-error);
+}
+
+.mensaje-error {
+  color: var(--color-error);
+  font-size: 0.85rem;
+}
+
+/* ---------- 5. COMPONENTE: TARJETAS (CARDS) ---------- */
+.grid-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--espacio-lg);
+}
+
+.card {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-fuerte);
+}
+
+.card-imagen {
+  font-size: 4rem;
+  text-align: center;
+  padding: var(--espacio-lg);
+  background: linear-gradient(135deg, #fce4ec, #ede7f6);
+}
+
+.card-cuerpo {
+  padding: var(--espacio-md);
+  flex: 1;
+}
+
+.card-cuerpo h3 {
+  margin-bottom: var(--espacio-xs);
+  color: var(--color-primario-oscuro);
+}
+
+.card-cuerpo p {
+  margin: 0 0 var(--espacio-sm);
+  color: var(--color-texto-suave);
+}
+
+.card-pie {
+  padding: var(--espacio-md);
+  border-top: 1px solid var(--color-borde);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espacio-sm);
+}
+
+/* ---------- 6. COMPONENTE: ALERTAS (BADGES) ---------- */
+.badge {
+  display: inline-block;
+  padding: var(--espacio-xs) var(--espacio-md);
+  border-radius: var(--radio-pildora);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* Urgencia del caso */
+.badge-alta { background-color: var(--color-error); }
+.badge-media { background-color: var(--color-advertencia); }
+.badge-baja { background-color: var(--color-exito); }
+
+/* Estado del animal */
+.badge-adoptado { background-color: var(--color-secundario); }
+.badge-en-adopcion { background-color: var(--color-primario); }
+
+/* ---------- 7. ACCESIBILIDAD ---------- */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* ---------- 8. DISEÑO ADAPTABLE ---------- */
+@media (max-width: 600px) {
+  .encabezado h1 {
+    font-size: 1.5rem;
+  }
+
+  .fila .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .card-pie {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
