@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Metaetiqueta viewport obligatoria para el diseño responsivo -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rescates | Sistema de Rescates</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Barra de navegación (Flexbox) -->
+  <header class="navbar">
+    <a class="navbar-marca" href="dashboard.html">🐾 Rescates UTM</a>
+    <nav aria-label="Menú principal">
+      <ul class="navbar-menu">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="reportar.html">Reportar</a></li>
+        <li><a href="rescates.html" aria-current="page">Rescates</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Layout principal (CSS Grid): lateral + contenido -->
+  <div class="layout">
+    <aside class="lateral">
+      <h2>Accesos rápidos</h2>
+      <ul>
+        <li><a class="btn btn-primario" href="reportar.html">+ Nuevo reporte</a></li>
+        <li><a class="btn btn-secundario" href="rescates.html">Ver rescates</a></li>
+      </ul>
+    </aside>
+
+    <main class="contenido">
+      <h1>Rescates registrados</h1>
+
+      <!-- Filtros con Flexbox -->
+      <section class="seccion">
+        <div class="filtros">
+          <div class="campo">
+            <label for="buscar">Buscar</label>
+            <input class="input" type="search" id="buscar" placeholder="Nombre o ubicación">
+          </div>
+          <div class="campo">
+            <label for="f-especie">Especie</label>
+            <select class="select" id="f-especie"><option>Todas</option><option>Perro</option><option>Gato</option></select>
+          </div>
+          <div class="campo">
+            <label for="f-estado">Estado</label>
+            <select class="select" id="f-estado"><option>Todos</option><option>En tratamiento</option><option>En adopción</option><option>Adoptado</option></select>
+          </div>
+        </div>
+
+        <!-- Tabla con scroll horizontal en pantallas pequeñas -->
+        <div class="tabla-contenedor">
+          <table class="tabla">
+            <thead>
+              <tr><th>Animal</th><th>Especie</th><th>Ubicación</th><th>Urgencia</th><th>Estado</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Michi</td><td>Gato</td><td>Portoviejo</td><td><span class="badge badge-alta">Alta</span></td><td><span class="badge badge-en-adopcion">En tratamiento</span></td></tr>
+              <tr><td>Toby</td><td>Perro</td><td>Manta</td><td><span class="badge badge-media">Media</span></td><td><span class="badge badge-en-adopcion">En tratamiento</span></td></tr>
+              <tr><td>Luna</td><td>Perro</td><td>Portoviejo</td><td><span class="badge badge-baja">Baja</span></td><td><span class="badge badge-en-adopcion">En adopción</span></td></tr>
+              <tr><td>Rocky</td><td>Perro</td><td>Manta</td><td><span class="badge badge-baja">Baja</span></td><td><span class="badge badge-adoptado">Adoptado</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="pie">
+    Jennifer Anahí Vera Centeno · Desarrollo de Sistemas Informáticos · UTM 2026
+  </footer>
+
+</body>
+</html>

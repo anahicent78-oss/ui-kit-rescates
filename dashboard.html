@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Metaetiqueta viewport obligatoria para el diseño responsivo -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Sistema de Rescates</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Barra de navegación (Flexbox) -->
+  <header class="navbar">
+    <a class="navbar-marca" href="dashboard.html">🐾 Rescates UTM</a>
+    <nav aria-label="Menú principal">
+      <ul class="navbar-menu">
+        <li><a href="dashboard.html" aria-current="page">Dashboard</a></li>
+        <li><a href="reportar.html">Reportar</a></li>
+        <li><a href="rescates.html">Rescates</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Layout principal (CSS Grid): lateral + contenido -->
+  <div class="layout">
+    <aside class="lateral">
+      <h2>Accesos rápidos</h2>
+      <ul>
+        <li><a class="btn btn-primario" href="reportar.html">+ Nuevo reporte</a></li>
+        <li><a class="btn btn-secundario" href="rescates.html">Ver rescates</a></li>
+      </ul>
+    </aside>
+
+    <main class="contenido">
+      <h1>Dashboard</h1>
+
+      <!-- Indicadores (Grid de 4 columnas) -->
+      <section class="grid-indicadores" aria-label="Resumen">
+        <div class="indicador"><span class="indicador-numero">48</span>Rescates del mes</div>
+        <div class="indicador indicador-exito"><span class="indicador-numero">21</span>Adopciones</div>
+        <div class="indicador indicador-advertencia"><span class="indicador-numero">9</span>En tratamiento</div>
+        <div class="indicador indicador-error"><span class="indicador-numero">4</span>Casos urgentes</div>
+      </section>
+
+      <!-- Casos recientes con tarjetas del UI Kit -->
+      <section class="seccion">
+        <h2>Casos recientes</h2>
+        <div class="grid-tarjetas">
+          <article class="card">
+            <div class="card-imagen" aria-hidden="true">🐱</div>
+            <div class="card-cuerpo">
+              <h3>Michi</h3>
+              <p>Gato con una pata herida, rescatado en Portoviejo.</p>
+            </div>
+            <div class="card-pie">
+              <span class="badge badge-alta">Alta</span>
+              <a class="btn btn-secundario" href="rescates.html">Ver caso</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-imagen" aria-hidden="true">🐶</div>
+            <div class="card-cuerpo">
+              <h3>Luna</h3>
+              <p>Perrita mestiza lista para ser adoptada.</p>
+            </div>
+            <div class="card-pie">
+              <span class="badge badge-baja">Baja</span>
+              <a class="btn btn-primario" href="rescates.html">Adoptar</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-imagen" aria-hidden="true">🐕</div>
+            <div class="card-cuerpo">
+              <h3>Toby</h3>
+              <p>Perro desnutrido encontrado cerca del mercado de Manta.</p>
+            </div>
+            <div class="card-pie">
+              <span class="badge badge-media">Media</span>
+              <a class="btn btn-secundario" href="rescates.html">Ver caso</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="pie">
+    Jennifer Anahí Vera Centeno · Desarrollo de Sistemas Informáticos · UTM 2026
+  </footer>
+
+</body>
+</html>
