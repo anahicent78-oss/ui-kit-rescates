@@ -326,3 +326,204 @@ h1, h2, h3 {
     align-items: stretch;
   }
 }
+
+/* =========================================================
+   ACTIVIDAD 6: LAYOUT Y DISEÑO ADAPTABLE (Flexbox + Grid)
+   ========================================================= */
+
+/* ---------- 9. BARRA DE NAVEGACIÓN (Flexbox) ---------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--espacio-md);
+  padding: var(--espacio-md) var(--espacio-lg);
+  background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+  color: #fff;
+}
+
+.navbar-marca {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+
+.navbar-menu {
+  display: flex;
+  gap: var(--espacio-sm);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-menu a {
+  display: block;
+  padding: var(--espacio-sm) var(--espacio-md);
+  color: #fff;
+  text-decoration: none;
+  border-radius: var(--radio);
+  transition: background-color var(--transicion);
+}
+
+.navbar-menu a:hover,
+.navbar-menu a:focus-visible,
+.navbar-menu a[aria-current="page"] {
+  background-color: rgba(255, 255, 255, 0.2);
+  outline: none;
+}
+
+/* ---------- 10. LAYOUT GENERAL (CSS Grid) ---------- */
+/* Escritorio: barra lateral + contenido */
+.layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: var(--espacio-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--espacio-lg) var(--espacio-md);
+}
+
+.lateral {
+  background: var(--color-superficie);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: var(--espacio-md);
+  align-self: start;
+}
+
+.lateral h2 {
+  font-size: 1rem;
+  color: var(--color-primario-oscuro);
+}
+
+.lateral ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-sm);
+}
+
+.contenido {
+  min-width: 0; /* evita que el grid se desborde */
+}
+
+/* Tarjetas de indicadores del Dashboard */
+.grid-indicadores {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--espacio-md);
+  margin-bottom: var(--espacio-lg);
+}
+
+.indicador {
+  background: var(--color-superficie);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: var(--espacio-md);
+  border-left: 5px solid var(--color-primario);
+}
+
+.indicador-numero {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primario-oscuro);
+}
+
+.indicador-exito { border-left-color: var(--color-exito); }
+.indicador-advertencia { border-left-color: var(--color-advertencia); }
+.indicador-error { border-left-color: var(--color-error); }
+
+/* Tabla de rescates con scroll horizontal en móviles */
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+}
+
+.tabla th,
+.tabla td {
+  text-align: left;
+  padding: var(--espacio-sm) var(--espacio-md);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla th {
+  background-color: #fce4ec;
+  color: var(--color-primario-oscuro);
+}
+
+/* Campo que ocupa toda la fila del formulario */
+.campo-completo {
+  grid-column: 1 / -1;
+}
+
+.textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--espacio-sm);
+  flex-wrap: wrap;
+}
+
+/* Filtros de la página de rescates */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-md);
+  margin-bottom: var(--espacio-lg);
+}
+
+.filtros .campo {
+  flex: 1 1 200px;
+}
+
+/* ---------- 11. MEDIA QUERIES ---------- */
+/* Tablets (hasta 992px): la barra lateral pasa arriba */
+@media (max-width: 992px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .lateral ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .grid-indicadores {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Celulares (hasta 600px) */
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .navbar-menu {
+    flex-direction: column;
+  }
+
+  .grid-indicadores {
+    grid-template-columns: 1fr;
+  }
+
+  .acciones .btn {
+    width: 100%;
+  }
+}
