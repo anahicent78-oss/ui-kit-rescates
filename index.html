@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Kit | Rescates y Adopciones Animales</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Encabezado -->
+  <header class="encabezado">
+    <h1>🐾 UI Kit – Rescates y Adopciones</h1>
+    <p>Librería de componentes en CSS3 puro para el sistema de gestión de rescates</p>
+  </header>
+
+  <main class="contenedor">
+
+    <!-- ===== BOTONES ===== -->
+    <section class="seccion" aria-labelledby="titulo-botones">
+      <h2 id="titulo-botones">1. Botones</h2>
+      <div class="fila">
+        <button class="btn btn-primario" type="button">Registrar rescate</button>
+        <button class="btn btn-secundario" type="button">Ver adopciones</button>
+        <button class="btn btn-peligro" type="button">Eliminar registro</button>
+        <button class="btn btn-primario" type="button" disabled>Deshabilitado</button>
+      </div>
+    </section>
+
+    <!-- ===== FORMULARIOS ===== -->
+    <section class="seccion" aria-labelledby="titulo-formularios">
+      <h2 id="titulo-formularios">2. Formularios</h2>
+      <form class="formulario" action="#">
+        <div class="campo">
+          <label for="nombre">Nombre del animal</label>
+          <input class="input" type="text" id="nombre" placeholder="Ej.: Luna">
+        </div>
+
+        <div class="campo">
+          <label for="especie">Especie</label>
+          <select class="select" id="especie">
+            <option value="">Seleccione…</option>
+            <option>Perro</option>
+            <option>Gato</option>
+            <option>Otro</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="urgencia">Urgencia del caso</label>
+          <select class="select" id="urgencia">
+            <option>Alta</option>
+            <option>Media</option>
+            <option>Baja</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="telefono">Teléfono de contacto</label>
+          <input class="input es-invalido" type="tel" id="telefono" placeholder="0999999999"
+                 aria-describedby="error-telefono">
+          <span class="mensaje-error" id="error-telefono">Ingrese un número válido.</span>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== TARJETAS ===== -->
+    <section class="seccion" aria-labelledby="titulo-tarjetas">
+      <h2 id="titulo-tarjetas">3. Tarjetas (Cards)</h2>
+      <div class="grid-tarjetas">
+
+        <article class="card">
+          <div class="card-imagen" aria-hidden="true">🐶</div>
+          <div class="card-cuerpo">
+            <h3>Luna</h3>
+            <p>Perrita mestiza de 2 años, rescatada en Portoviejo. Vacunada y esterilizada.</p>
+            <span class="badge badge-en-adopcion">En adopción</span>
+          </div>
+          <div class="card-pie">
+            <span class="badge badge-baja">Urgencia baja</span>
+            <button class="btn btn-primario" type="button">Adoptar</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-imagen" aria-hidden="true">🐱</div>
+          <div class="card-cuerpo">
+            <h3>Michi</h3>
+            <p>Gato de 6 meses encontrado con una pata herida. Necesita atención veterinaria.</p>
+            <span class="badge badge-en-adopcion">En tratamiento</span>
+          </div>
+          <div class="card-pie">
+            <span class="badge badge-alta">Urgencia alta</span>
+            <button class="btn btn-secundario" type="button">Ver caso</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-imagen" aria-hidden="true">🐕</div>
+          <div class="card-cuerpo">
+            <h3>Rocky</h3>
+            <p>Perro adulto rescatado de la calle. Ya encontró un hogar con una familia de Manta.</p>
+            <span class="badge badge-adoptado">Adoptado</span>
+          </div>
+          <div class="card-pie">
+            <span class="badge badge-media">Seguimiento</span>
+            <button class="btn btn-secundario" type="button">Ver ficha</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== ALERTAS / BADGES ===== -->
+    <section class="seccion" aria-labelledby="titulo-badges">
+      <h2 id="titulo-badges">4. Alertas (Badges)</h2>
+      <p>Urgencia del caso:</p>
+      <div class="fila">
+        <span class="badge badge-alta">Alta</span>
+        <span class="badge badge-media">Media</span>
+        <span class="badge badge-baja">Baja</span>
+      </div>
+      <p>Estado del animal:</p>
+      <div class="fila">
+        <span class="badge badge-en-adopcion">En adopción</span>
+        <span class="badge badge-adoptado">Adoptado</span>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    Jennifer Anahí Vera Centeno · Desarrollo de Sistemas Informáticos · UTM 2026
+  </footer>
+
+</body>
+</html>
